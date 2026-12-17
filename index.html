@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Assinatura | Filippe Luy</title>
+<style>body{margin:48px auto;padding:0 20px;max-width:540px;background:#faf8f8;color:#21171d;font:16px/1.5 Arial,sans-serif;}h1{font-size:26px;margin-bottom:6px}#amostra{background:white;padding:18px;margin:18px 0;border:1px solid #e6dce0}button{padding:9px 13px;font:inherit;cursor:pointer}#estado{min-height:24px}a{color:inherit}</style></head>
+<body><h1>Assinatura de e-mail</h1>
+<p>Copie só o bloco abaixo e cole no editor de assinatura do Gmail.</p>
+<div id="amostra"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+<tr><td colspan="2" style="padding:0 0 5px;"><img src="imagens/marca-animada.gif" width="175" height="30" alt="Filippe Luy" style="display:block;border:0;width:175px;height:30px;font:500 24px Rubik,Arial,sans-serif;color:#ff1c57;"></td></tr>
+<tr><td width="44" style="width:44px;font-size:0;line-height:0;">&nbsp;</td><td style="font-family:Rubik,Arial,sans-serif;font-size:13px;line-height:19px;">Design gráfico &amp; direção de arte</td></tr>
+<tr><td width="44" style="width:44px;font-size:0;line-height:0;">&nbsp;</td><td style="padding:5px 0 0;font-family:Rubik,Arial,sans-serif;font-size:12px;line-height:16px;"><a href="https://www.behance.net/filippeluy" style="font-family:Rubik,Arial,sans-serif;font-size:12px;font-weight:600;color:inherit;text-decoration:none;">Ver portfólio</a></td></tr>
+<tr><td width="44" style="width:44px;font-size:0;line-height:0;">&nbsp;</td><td style="padding:1px 0 0;line-height:2px;font-size:0;"><img src="imagens/traco-animado.gif" width="78" height="2" alt="" style="display:block;border:0;width:78px;height:2px;"></td></tr>
+</table></div>
+<button id="copiar" type="button" disabled>Copiar assinatura</button>
+<p id="estado" role="status">Carregando os GIFs…</p>
+<p><a href="https://mail.google.com/mail/u/0/#settings/general">Abrir configurações gerais do Gmail ↗</a></p>
+<script>
+const quadro=document.getElementById('amostra');
+const botao=document.getElementById('copiar');
+const estado=document.getElementById('estado');
+const imagens=[...quadro.querySelectorAll('img')];
+if(location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1') {
+ estado.textContent='Prévia local. Publique esta pasta por HTTPS antes de copiar para o Gmail.';
+} else {
+ const pronto=()=>{if(imagens.every(i=>i.complete&&i.naturalWidth)){botao.disabled=false;estado.textContent='Pronta para copiar.';}};
+ imagens.forEach(i=>{i.addEventListener('load',pronto);i.addEventListener('error',()=>{estado.textContent='Um GIF não carregou. Confira se a pasta imagens também foi publicada.';});i.src=new URL(i.getAttribute('src'),location.href).href;});
+ pronto();
+}
+botao.addEventListener('click',async()=>{
+ let ok=false;
+ try{
+  const item=new ClipboardItem({'text/html':new Blob([quadro.innerHTML],{type:'text/html'}),'text/plain':new Blob(['Filippe Luy\nDesign gráfico & direção de arte\nVer portfólio: https://www.behance.net/filippeluy'],{type:'text/plain'})});
+  await navigator.clipboard.write([item]);ok=true;
+ }catch{
+  const r=document.createRange();r.selectNodeContents(quadro);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+  try{ok=document.execCommand('copy');}catch{}
+ }
+ estado.textContent=ok?'Copiada. Cole no Gmail.':'Bloco selecionado. Pressione Ctrl+C e cole no Gmail.';
+});
+</script></body></html>
